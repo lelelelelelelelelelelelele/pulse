@@ -34,7 +34,9 @@ export type RiskLevel = 'low' | 'medium' | 'high'
 
 export type TestSignal = 'has-tests' | 'missing-tests' | 'unknown'
 
-export type TodoKind = 'TODO' | 'FIXME' | 'HACK' | 'XXX'
+export type TodoKind = 'TASK' | 'TODO' | 'FIXME' | 'HACK' | 'XXX'
+
+export type TodoSource = 'task-doc' | 'code-marker'
 
 export interface RepoFile {
   /** POSIX-style path relative to the repo root. */
@@ -63,6 +65,7 @@ export interface TodoItem {
   file: string
   line: number
   text: string
+  source: TodoSource
 }
 
 export interface ProjectModule {

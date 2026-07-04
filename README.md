@@ -2,7 +2,7 @@
 
 An **architecture-aware project tracking cockpit**. Point it at a local repository and
 Pulse turns it into a living architecture map: each node carries project state — files,
-recent commits, open loops (TODO/FIXME), test signals, risk — and can dispatch a
+recent commits, maintained task docs, code markers, test signals, risk — and can dispatch a
 ready-to-copy task prompt for a coding agent (Claude Code / Codex).
 
 > Architecture is not a static diagram. It can become the operating surface for project
@@ -10,7 +10,7 @@ ready-to-copy task prompt for a coding agent (Claude Code / Codex).
 
 Pulse has two views, toggled in the top bar:
 
-- **Map** — the architecture graph (modules, risk, open loops, agent dispatch).
+- **Map** — the architecture graph (modules, risk, tasks/open loops, agent dispatch).
 - **Episodes** — a *Development Workflow Harness*: it reads commit history into
   **Development Episodes**, surfaces drift/methodology signals, and ranks recurring
   **workflow patterns** on a Local → Cross-project → Core ladder.
@@ -37,7 +37,7 @@ local repo. Your last path is remembered in local storage.
 - **Left rail** — project report: stats, recent work, open-loops summary, highest-risk
   modules, and a suggested **stage plan** (explore → formalize boundaries → contracts/tests
   → audit high-risk). Risk filter + module/file search.
-- **Right panel** — per-module report: summary, related files, recent work, open loops,
+- **Right panel** — per-module report: summary, related files, recent work, tasks/open loops,
   risk signals, suggested next steps, and **agent actions**.
 - **Agent task prompts** — every action (Analyze / Plan / Find tests / Refactor / Update
   docs) generates a structured, copyable prompt with the module's context baked in.
@@ -76,7 +76,7 @@ Node filesystem + `git` calls:
 | Path | Purpose |
 | --- | --- |
 | `GET /api/info` | server cwd (default scan target) |
-| `GET /api/scan?path=…` | walk the repo, read git log + TODOs, infer modules/edges/report |
+| `GET /api/scan?path=…` | walk the repo, read git log + maintained task docs + code markers, infer modules/edges/report |
 
 The scanner (`server/`) ignores `node_modules`, `.git`, `dist`, `build`, `coverage`, etc.,
 caps the number of files for speed, and degrades gracefully when a folder is not a git repo.
@@ -85,7 +85,7 @@ caps the number of files for speed, and degrades gracefully when a folder is not
 server/
   walk.ts        file tree (ignore noise, cap count)
   git.ts         recent commits via `git log --name-only`
-  todos.ts       TODO / FIXME / HACK / XXX extraction (comment-anchored)
+  todos.ts       Markdown task-doc + TODO / FIXME / HACK / XXX extraction
   inference.ts   module classification, risk, edges, report, control plane
   episodes.ts    commit grouping → episodes, signals, workflow patterns
   scan.ts        orchestrates a full RepoScan

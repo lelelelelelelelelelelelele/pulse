@@ -262,7 +262,7 @@ function buildOpenLoops(
     const text = todo.text || '(no description)'
     loops.push(`${todo.kind} · ${todo.file}:${todo.line} — ${text}`)
   }
-  if (todos.length > 4) loops.push(`…and ${todos.length - 4} more TODO/FIXME markers`)
+  if (todos.length > 4) loops.push(`…and ${todos.length - 4} more task/doc or code markers`)
   if (testSignal === 'missing-tests') loops.push('No automated tests detected for this module.')
   if (churn >= 8) loops.push(`High recent churn — ${churn} commits touched this module.`)
   return loops
@@ -278,7 +278,7 @@ function buildNextSteps(
 ): string[] {
   const steps: string[] = []
   if (todoCount > 0) {
-    steps.push(`Triage and resolve ${todoCount} open TODO/FIXME marker${todoCount > 1 ? 's' : ''}.`)
+    steps.push(`Triage and resolve ${todoCount} maintained task${todoCount > 1 ? 's' : ''} or code marker${todoCount > 1 ? 's' : ''}.`)
   }
   if (testSignal === 'missing-tests') {
     steps.push('Add a baseline test suite covering the core paths of this module.')

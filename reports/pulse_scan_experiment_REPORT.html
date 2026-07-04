@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse Scan Experiment Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8f5;
+      --panel: #ffffff;
+      --ink: #1d231f;
+      --muted: #657066;
+      --line: #d9ded7;
+      --green: #2f7d62;
+      --blue: #2f5f9f;
+      --amber: #a26213;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 22px 52px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: 34px; letter-spacing: 0; }
+    h2 { font-size: 21px; margin-top: 30px; }
+    h3 { font-size: 17px; margin-top: 20px; }
+    p { margin: 10px 0; }
+    .meta, .muted { color: var(--muted); }
+    .verdict {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 18px 0 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 26px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef2ed; font-size: 13px; color: #374139; }
+    tr:last-child td { border-bottom: 0; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    code {
+      background: #eef2ed;
+      border: 1px solid #dde4dc;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.92em;
+    }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 650;
+      background: #e5f1eb;
+      color: var(--green);
+    }
+    .tag.blue { background: #e7eef8; color: var(--blue); }
+    .tag.amber { background: #f8eddd; color: var(--amber); }
+    ul, ol { padding-left: 22px; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pulse Scan Experiment Report</h1>
+      <p class="meta">Date: 2026-07-04 · Scope: three local projects with different shapes</p>
+    </header>
+
+    <section class="verdict">
+      <h2>Verdict</h2>
+      <p>Pulse is already useful as a local project cockpit, especially after adding maintained task-document parsing. The strongest signal is that project intent should live in a dedicated TODO/task document, while code TODO/FIXME markers remain secondary evidence.</p>
+    </section>
+
+    <section class="grid" aria-label="headline metrics">
+      <div class="metric"><span class="muted">Projects scanned</span><strong>3</strong></div>
+      <div class="metric"><span class="muted">Maintained tasks detected</span><strong>27</strong></div>
+      <div class="metric"><span class="muted">API smoke tests</span><strong>Passed</strong></div>
+    </section>
+
+    <h2>Projects Scanned</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th><th>Files</th><th>Modules</th><th>Commits</th><th>Tasks / Open Loops</th><th>Episodes</th><th>Patterns</th><th>Main Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pulse</strong><br><code>/Users/lele/Documents/Projects/Pulse</code></td>
+          <td class="num">37</td><td class="num">6</td><td class="num">5</td><td class="num">10</td><td class="num">1</td><td class="num">2</td>
+          <td><span class="tag">TASK DOC</span> New <code>docs/TODO.md</code> is recognized as first-class input.</td>
+        </tr>
+        <tr>
+          <td><strong>Focus-Flow</strong><br><code>/Users/lele/Documents/Projects/Focus-Flow</code></td>
+          <td class="num">223</td><td class="num">12</td><td class="num">80</td><td class="num">0</td><td class="num">25</td><td class="num">4</td>
+          <td><span class="tag blue">HISTORY</span> Strong structure and commit history, but no maintained TODO layer.</td>
+        </tr>
+        <tr>
+          <td><strong>youshu-ledger-app</strong><br><code>/Users/lele/Documents/Projects/youshu-ledger-app</code></td>
+          <td class="num">56</td><td class="num">8</td><td class="num">10</td><td class="num">17</td><td class="num">3</td><td class="num">2</td>
+          <td><span class="tag amber">PROTOTYPE</span> Existing <code>docs/todo.md</code> becomes a useful planning layer.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Detailed Findings</h2>
+    <h3>Pulse</h3>
+    <p>Open loops are all <code>TASK</code> items from <code>docs/TODO.md</code>. Medium-risk modules are Components, Shared Utilities, and Backend API. No high-risk modules were detected.</p>
+
+    <h3>Focus-Flow</h3>
+    <p>Pulse detected a larger application shape: 223 files, 12 modules, 80 commits, 25 development episodes, and 4 workflow patterns. It found 0 tasks/open loops, which is probably not equivalent to no remaining work. This exposes the limit of relying only on git, structure, and code markers.</p>
+
+    <h3>youshu-ledger-app</h3>
+    <p>Pulse recognized 17 <code>TASK</code> items from <code>docs/todo.md</code>. This is a useful proof case because the project is a static demo rather than a standard app structure.</p>
+
+    <h2>Risks And Gaps</h2>
+    <table>
+      <thead><tr><th>Gap</th><th>Impact</th><th>Suggested Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Tasks and code markers are still mostly presented together.</td><td>Users may over-trust weak code comments.</td><td>Add visual labels for <code>task-doc</code> vs <code>code-marker</code>.</td></tr>
+        <tr><td>Task docs in <code>docs/</code> map to Documentation.</td><td>Cross-module tasks may not appear on the most relevant module.</td><td>Parse module references or add lightweight module tags.</td></tr>
+        <tr><td>Focus-Flow has no maintained task layer.</td><td>Pulse can summarize history but not current intent.</td><td>Add <code>docs/TODO.md</code> or <code>.pulse/tasks.md</code> and re-scan.</td></tr>
+        <tr><td>No parser tests yet.</td><td>Future changes could regress silently.</td><td>Add unit tests for Markdown checkbox parsing.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Recommended Next Steps</h2>
+    <ol>
+      <li>Update UI copy to call this layer Tasks or Project TODOs.</li>
+      <li>Add source badges: <code>TASK DOC</code> and <code>CODE MARKER</code>.</li>
+      <li>Allow task-file configuration, starting with <code>TODO.md</code>, <code>TASKS.md</code>, <code>ROADMAP.md</code>, and <code>docs/TODO.md</code>.</li>
+      <li>Try a second pass on Focus-Flow after adding a maintained TODO document.</li>
+      <li>Decide whether Pulse should introduce <code>.pulse/</code> for annotations, tasks, baselines, and module metadata.</li>
+    </ol>
+
+    <h2>Validation</h2>
+    <ul>
+      <li><code>npm run typecheck</code>: passed.</li>
+      <li><code>npm run build</code>: passed.</li>
+      <li>API smoke test via <code>GET /api/scan?path=...</code>: passed for all three projects.</li>
+      <li>Pulse self-scan detected 10 <code>TASK</code> items from <code>docs/TODO.md</code>.</li>
+      <li>youshu-ledger-app scan detected 17 <code>TASK</code> items from <code>docs/todo.md</code>.</li>
+    </ul>
+  </main>
+</body>
+</html>
